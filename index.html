@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Sampah Rantauprapat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <div class="brand-icon">♻️</div>
+            <p class="eyebrow">LAYANAN PENGADUAN WARGA</p>
+            <h1>Laporan Sampah<br><span>Rantauprapat</span></h1>
+            <p class="subtitle">Bersama menjaga lingkungan Rantauprapat agar tetap bersih dan nyaman.</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <p>Total Laporan</p>
+                <strong id="statTotal">0</strong>
+            </div>
+            <div class="stat-card">
+                <p>Menunggu</p>
+                <strong id="statMenunggu">0</strong>
+            </div>
+            <div class="stat-card">
+                <p>Selesai</p>
+                <strong id="statSelesai">0</strong>
+            </div>
+        </section>
+
+        <button id="btnToggle" onclick="toggleForm()">Sembunyikan Form</button>
+
+        <section id="formSection" class="panel">
+            <h2>Buat Laporan Baru</h2>
+            <p>Isi formulir laporan sampah di bawah ini.</p>
+
+            <form id="laporanForm" onsubmit="event.preventDefault(); tambahLaporan();">
+                <label for="namaPelapor">Nama Pelapor</label>
+                <input type="text" id="namaPelapor" placeholder="Masukkan nama lengkap">
+
+                <label for="noHp">Nomor HP / WhatsApp</label>
+                <input type="tel" id="noHp" placeholder="Contoh: 081234567890">
+
+                <label for="kelurahan">Lokasi / Kelurahan</label>
+                <select id="kelurahan">
+                    <option value="">Pilih Kelurahan</option>
+                    <option>Rantauprapat</option>
+                    <option>Binaraga</option>
+                    <option>Bakaran Batu</option>
+                    <option>Padang Bulan</option>
+                    <option>Siringo-ringo</option>
+                    <option>Kartini</option>
+                    <option>Sirandorung</option>
+                </select>
+
+                <label for="kategori">Kategori Sampah</label>
+                <select id="kategori">
+                    <option value="">Pilih Kategori</option>
+                    <option>Tumpukan Sampah Liar</option>
+                    <option>Drainase Tersumbat</option>
+                    <option>TPS Penuh</option>
+                </select>
+
+                <label for="deskripsi">Deskripsi Lokasi & Kondisi</label>
+                <textarea id="deskripsi" placeholder="Jelaskan kondisi sampah..."></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="kirim">Kirim Laporan</button>
+                    <button type="button" class="reset" onclick="resetForm()">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="reports-section">
+            <h2>Daftar Laporan Warga</h2>
+            <div id="daftarLaporan">
+                <p class="kosong">Belum ada laporan.</p>
+            </div>
+        </section>
+
+        <footer>
+            LaporSampah Rantauprapat
+            <p>Peduli lingkungan, mulai dari kita.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

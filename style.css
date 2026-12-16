@@ -1,0 +1,235 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f1f7f3;
+    font-family: Arial, sans-serif;
+    color: #18332a;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: auto;
+}
+
+.app-header {
+    padding: 25px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #12566b, #206b96);
+    color: white;
+}
+
+.brand-icon {
+    font-size: 35px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+h1 span {
+    color: #b8f0d1;
+}
+
+.subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stats-container {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.stat-card {
+    flex: 1;
+    padding: 15px 8px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+.stat-card p {
+    font-size: 11px;
+    color: #718078;
+}
+
+.stat-card strong {
+    font-size: 25px;
+    color: #166184;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+#btnToggle {
+    width: 100%;
+    background: #165884;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.panel {
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+}
+
+.panel h2,
+.reports-section h2 {
+    font-size: 19px;
+}
+
+.panel p {
+    color: #718080;
+    font-size: 13px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfe8e2;
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #167484;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.kirim {
+    flex: 1;
+    background: #165884;
+    color: white;
+}
+
+.reset {
+    background: #e9eeeb;
+    color: #53635a;
+}
+
+.reports-section {
+    margin-top: 25px;
+}
+
+.report-card {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 12px;
+    border-left: 4px solid orange;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+.report-card.selesai {
+    border-left-color: #16845b;
+    background: #f0faf4;
+}
+
+.report-card h3 {
+    font-size: 15px;
+}
+
+.report-card p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    font-weight: bold;
+    color: #b47a22;
+}
+
+.selesai .status {
+    color: #16845b;
+}
+
+.tombol-aksi {
+    display: flex;
+    gap: 8px;
+}
+
+.tombol-aksi button {
+    flex: 1;
+    font-size: 11px;
+}
+
+.btn-selesai {
+    background: #e5f5eb;
+    color: #16845b;
+}
+
+.btn-hapus {
+    background: #ffeded;
+    color: #d94b4b;
+}
+
+.kosong {
+    padding: 25px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    color: #718078;
+}
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: #557366;
+}
+
+footer p {
+    font-size: 11px;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 10px;
+    }
+
+    .stat-card p {
+        font-size: 9px;
+    }
+}
