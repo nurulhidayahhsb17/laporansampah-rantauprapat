@@ -188,6 +188,7 @@ textarea {
 .tombol-aksi {
     display: flex;
     gap: 8px;
+    margin-top: 12px;
 }
 
 .tombol-aksi button {
@@ -203,6 +204,11 @@ textarea {
 .btn-hapus {
     background: #ffeded;
     color: #d94b4b;
+}
+
+#btnBersihkan {
+    width: 100%;
+    margin-top: 10px;
 }
 
 .kosong {

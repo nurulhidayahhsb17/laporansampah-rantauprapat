@@ -1,11 +1,10 @@
-let totalLaporan = 0;
-let jumlahMenunggu = 0;
-let jumlahSelesai = 0;
+const STORAGE_KEY = "laporsampah_rantauprapat_v1";
 
-function updateStatistik() {
-  document.getElementById("statTotal").innerHTML = totalLaporan;
-  document.getElementById("statMenunggu").innerHTML = jumlahMenunggu;
-  document.getElementById("statSelesai").innerHTML = jumlahSelesai;
+// Muat data dari Local Storage saat aplikasi dibuka
+let daftarData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+function simpanData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarData));
 }
 
 function toggleForm() {
@@ -14,19 +13,11 @@ function toggleForm() {
 
   if (formBox.style.display === "none") {
     formBox.style.display = "block";
-    tombol.innerHTML = "Sembunyikan Form";
+    tombol.textContent = "Sembunyikan Form";
   } else {
     formBox.style.display = "none";
-    tombol.innerHTML = "+ Buat Laporan Baru";
+    tombol.textContent = "+ Buat Laporan Baru";
   }
-}
-
-function resetForm() {
-  document.getElementById("namaPelapor").value = "";
-  document.getElementById("noHp").value = "";
-  document.getElementById("kelurahan").selectedIndex = 0;
-  document.getElementById("kategori").selectedIndex = 0;
-  document.getElementById("deskripsi").value = "";
 }
 
 function buatBaris(label, isi) {
@@ -38,86 +29,115 @@ function buatBaris(label, isi) {
   return p;
 }
 
-function tambahLaporan() {
-  // 1. Ambil nilai input
+function buatTombol(teks, kelas, aksi) {
+  let tombol = document.createElement("button");
+  tombol.className = kelas;
+  tombol.textContent = teks;
+  tombol.onclick = aksi;
+  return tombol;
+}
+
+// Tampilkan semua laporan dan statistik dari daftarData
+function renderLaporan() {
+  let wadah = document.getElementById("daftarLaporan");
+  wadah.innerHTML = "";
+
+  daftarData.forEach(function (item) {
+    let selesai = item.status === "Selesai";
+    let kartu = document.createElement("div");
+    kartu.className = selesai ? "report-card selesai" : "report-card";
+
+    kartu.appendChild(buatBaris("Nama Pelapor", item.nama));
+    kartu.appendChild(buatBaris("No. HP", item.noHp));
+    kartu.appendChild(buatBaris("Kelurahan", item.kelurahan));
+    kartu.appendChild(buatBaris("Kategori", item.kategori));
+    kartu.appendChild(buatBaris("Deskripsi", item.deskripsi));
+    kartu.appendChild(buatBaris("Waktu", item.waktu));
+
+    let status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "Status: " + item.status;
+    kartu.appendChild(status);
+
+    let aksi = document.createElement("div");
+    aksi.className = "tombol-aksi";
+    if (!selesai) {
+      aksi.appendChild(buatTombol("Tandai Selesai", "btn-selesai", function () {
+        tandaiSelesai(item.id);
+      }));
+    }
+    aksi.appendChild(buatTombol("Hapus", "btn-hapus", function () {
+      hapusLaporan(item.id);
+    }));
+    kartu.appendChild(aksi);
+
+    wadah.appendChild(kartu);
+  });
+
+  let jumlahSelesai = daftarData.filter(function (item) {
+    return item.status === "Selesai";
+  }).length;
+
+  document.getElementById("statTotal").textContent = daftarData.length;
+  document.getElementById("statMenunggu").textContent = daftarData.length - jumlahSelesai;
+  document.getElementById("statSelesai").textContent = jumlahSelesai;
+
+  let kosong = daftarData.length === 0;
+  document.getElementById("emptyMessage").style.display = kosong ? "block" : "none";
+  document.getElementById("btnBersihkan").style.display = kosong ? "none" : "block";
+}
+
+document.getElementById("formLaporan").addEventListener("submit", function (event) {
+  event.preventDefault();
+
   let nama = document.getElementById("namaPelapor").value.trim();
   let noHp = document.getElementById("noHp").value.trim();
   let kelurahan = document.getElementById("kelurahan").value;
   let kategori = document.getElementById("kategori").value;
   let deskripsi = document.getElementById("deskripsi").value.trim();
 
-  // 2. Validasi input kosong
   if (nama === "" || noHp === "" || deskripsi === "") {
     alert("Nama pelapor, nomor HP, dan deskripsi wajib diisi!");
     return;
   }
 
-  // 3. Buat kartu laporan
-  let kartu = document.createElement("div");
-  kartu.className = "laporan-card";
-  kartu.appendChild(buatBaris("Nama Pelapor", nama));
-  kartu.appendChild(buatBaris("No. HP", noHp));
-  kartu.appendChild(buatBaris("Kelurahan", kelurahan));
-  kartu.appendChild(buatBaris("Kategori", kategori));
-  kartu.appendChild(buatBaris("Deskripsi", deskripsi));
+  daftarData.push({
+    id: Date.now(),
+    nama: nama,
+    noHp: noHp,
+    kelurahan: kelurahan,
+    kategori: kategori,
+    deskripsi: deskripsi,
+    status: "Menunggu",
+    waktu: new Date().toLocaleString("id-ID")
+  });
 
-  let status = document.createElement("span");
-  status.className = "status";
-  status.textContent = "Status: Menunggu";
-  kartu.appendChild(status);
+  simpanData();
+  renderLaporan();
+  this.reset();
+});
 
-  // 4. Tombol Tandai Selesai dan Hapus
-  let aksi = document.createElement("div");
-  aksi.className = "laporan-aksi";
-
-  let btnSelesai = document.createElement("button");
-  btnSelesai.className = "btn btn-selesai";
-  btnSelesai.textContent = "Tandai Selesai";
-  btnSelesai.onclick = function () {
-    tandaiSelesai(kartu, status, btnSelesai);
-  };
-
-  let btnHapus = document.createElement("button");
-  btnHapus.className = "btn btn-hapus";
-  btnHapus.textContent = "Hapus";
-  btnHapus.onclick = function () {
-    hapusLaporan(kartu);
-  };
-
-  aksi.appendChild(btnSelesai);
-  aksi.appendChild(btnHapus);
-  kartu.appendChild(aksi);
-
-  // 5. Masukkan ke daftar
-  document.getElementById("daftarLaporan").appendChild(kartu);
-
-  // 6. Perbarui statistik dan kosongkan form
-  totalLaporan++;
-  jumlahMenunggu++;
-  updateStatistik();
-  resetForm();
+function tandaiSelesai(id) {
+  daftarData.forEach(function (item) {
+    if (item.id === id) item.status = "Selesai";
+  });
+  simpanData();
+  renderLaporan();
 }
 
-function tandaiSelesai(kartu, status, tombol) {
-  if (kartu.classList.contains("selesai")) {
-    return; // cegah hitung ganda
-  }
-  kartu.classList.add("selesai");
-  status.textContent = "Status: Selesai";
-  tombol.disabled = true;
-
-  jumlahMenunggu--;
-  jumlahSelesai++;
-  updateStatistik();
+function hapusLaporan(id) {
+  daftarData = daftarData.filter(function (item) {
+    return item.id !== id;
+  });
+  simpanData();
+  renderLaporan();
 }
 
-function hapusLaporan(kartu) {
-  if (kartu.classList.contains("selesai")) {
-    jumlahSelesai--;
-  } else {
-    jumlahMenunggu--;
-  }
-  totalLaporan--;
-  kartu.remove();
-  updateStatistik();
-}
+document.getElementById("btnBersihkan").addEventListener("click", function () {
+  if (!confirm("Yakin ingin menghapus semua laporan?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  daftarData = [];
+  renderLaporan();
+});
+
+renderLaporan();
